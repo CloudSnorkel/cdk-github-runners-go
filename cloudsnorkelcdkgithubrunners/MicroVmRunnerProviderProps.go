@@ -78,8 +78,9 @@ type MicroVmRunnerProviderProps struct {
 	Timeout awscdk.Duration `field:"optional" json:"timeout" yaml:"timeout"`
 	// VPC to send the runner's outbound traffic through.
 	//
-	// The network interfaces never get a public IP, so the subnets
-	// need a NAT gateway (or VPC endpoints) to reach GitHub, ECR and CloudWatch. Public subnets won't work.
+	// Runners need access to GitHub, ECR, CloudWatch, Step Functions and SSM. The network
+	// interfaces never get a public IP, so that's usually through a NAT gateway, or VPC endpoints for the AWS services. Public subnets won't work.
+	// The deployment launches a small instance in each subnet to check this, and fails if anything can't be reached.
 	// Default: no VPC, runners get public internet access.
 	//
 	// Experimental.

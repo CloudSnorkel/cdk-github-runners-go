@@ -121,7 +121,10 @@ type GitHubRunnersProps struct {
 	// * Lambda (only with {@link GitHubRunnersProps.providerSelector})
 	// * CloudFormation (status function only)
 	// * EC2
-	// * ECR (status function only).
+	// * ECR (status function only)
+	// * S3 (only with {@link AlwaysOnWarmRunner })
+	//
+	// The deployment launches a small instance in each subnet to check this, and fails if anything can't be reached.
 	Vpc awsec2.IVpc `field:"optional" json:"vpc" yaml:"vpc"`
 	// VPC subnets used for all management functions.
 	//

@@ -402,6 +402,16 @@ func init() {
 		reflect.TypeOf((*MicroVmRunnerProviderProps)(nil)).Elem(),
 	)
 	_jsii_.RegisterClass(
+		"@cloudsnorkel/cdk-github-runners.NetworkCheck",
+		reflect.TypeOf((*NetworkCheck)(nil)).Elem(),
+		[]_jsii_.Member{
+			_jsii_.MemberMethod{JsiiMethod: "skip", GoMethod: "Skip"},
+		},
+		func() interface{} {
+			return &jsiiProxy_NetworkCheck{}
+		},
+	)
+	_jsii_.RegisterClass(
 		"@cloudsnorkel/cdk-github-runners.Os",
 		reflect.TypeOf((*Os)(nil)).Elem(),
 		[]_jsii_.Member{

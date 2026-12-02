@@ -102,6 +102,9 @@ type CodeBuildRunnerProviderProps struct {
 	//
 	Timeout awscdk.Duration `field:"optional" json:"timeout" yaml:"timeout"`
 	// VPC to launch the runners in.
+	//
+	// Runners need access to GitHub, CloudWatch Logs and ECR (with S3 for image layers). CodeBuild never gives them a public IP, so that's usually
+	// through a NAT gateway, or VPC endpoints for the AWS services. The deployment launches a small instance in each subnet to check this, and fails if anything can't be reached.
 	// Default: no VPC.
 	//
 	Vpc awsec2.IVpc `field:"optional" json:"vpc" yaml:"vpc"`

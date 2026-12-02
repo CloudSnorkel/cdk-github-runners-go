@@ -123,6 +123,9 @@ type FargateRunnerProviderProps struct {
 	//
 	Tags *map[string]*string `field:"optional" json:"tags" yaml:"tags"`
 	// VPC to launch the runners in.
+	//
+	// Runners need access to GitHub, CloudWatch Logs and ECR (with S3 for image layers). That's usually through a public IP, which runners get by
+	// default (see {@link FargateRunnerProviderProps.assignPublicIp}), or a NAT gateway or VPC endpoints for the AWS services in private subnets. The deployment launches a small instance in each subnet to check this, and fails if anything can't be reached.
 	// Default: default account VPC.
 	//
 	Vpc awsec2.IVpc `field:"optional" json:"vpc" yaml:"vpc"`
