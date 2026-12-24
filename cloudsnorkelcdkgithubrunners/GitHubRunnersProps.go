@@ -41,7 +41,7 @@ type GitHubRunnersProps struct {
 	ExtraCertificates *string `field:"optional" json:"extraCertificates" yaml:"extraCertificates"`
 	// Time to wait before stopping a runner that remains idle.
 	//
-	// If the user cancelled the job, or if another runner stole it, this stops the runner to avoid wasting resources.
+	// If the user canceled the job, or if another runner stole it, this stops the runner to avoid wasting resources.
 	// Default: 5 minutes.
 	//
 	IdleTimeout awscdk.Duration `field:"optional" json:"idleTimeout" yaml:"idleTimeout"`
